@@ -1,494 +1,738 @@
-\# Product Management System with Groq AI
+# Product Management System with Gradio and Groq AI
 
+A Python-based inventory management application with complete CRUD functionality, a command-line interface, a Gradio web interface, inventory analytics, and AI-powered product description generation using the Groq API.
 
+---
 
-A Python-based product inventory management application that supports complete CRUD operations through both a command-line interface and a browser-based Gradio interface.
+## Table of Contents
 
+* [Project Overview](#project-overview)
+* [Project Objectives](#project-objectives)
+* [Key Features](#key-features)
+* [Technologies Used](#technologies-used)
+* [Project Structure](#project-structure)
+* [System Architecture](#system-architecture)
+* [Data Flow Diagram](#data-flow-diagram)
 
+  * [DFD Level 0](#dfd-level-0)
+  * [DFD Level 1](#dfd-level-1)
+* [Application Workflow](#application-workflow)
+* [Product Data Structure](#product-data-structure)
+* [Installation](#installation)
+* [Environment Configuration](#environment-configuration)
+* [Running the Application](#running-the-application)
+* [Security](#security)
+* [Current Limitations](#current-limitations)
+* [Future Improvements](#future-improvements)
+* [Author](#author)
 
-The application manages electronics products using Python dictionaries and integrates the Groq API to generate professional product descriptions with generative AI.
+---
 
+## Project Overview
 
+The **Product Management System** is a Python application developed to manage electronic product inventory.
 
-\## Features
+The system provides two interfaces:
 
+1. A command-line interface using `app.py`
+2. A browser-based graphical interface using `gui.py`
 
+Users can perform complete CRUD operations, search product records, monitor stock information, calculate inventory statistics, and generate professional product descriptions using the Groq AI API.
 
-\* View all available products
+Product records are currently stored in a Python list of dictionaries inside `product_data.py`.
 
-\* View a product by its unique ID
+---
 
-\* Add new products
+## Project Objectives
 
-\* Update existing product details
+The primary objectives of this project are:
 
-\* Delete products
+* Implement complete Create, Read, Update, and Delete operations
+* Build a browser-based user interface with Gradio
+* Maintain a separate command-line interface
+* Search products by ID, name, brand, or category
+* Calculate product and inventory statistics
+* Generate AI-based product descriptions
+* Protect API keys using environment variables
+* Apply modular Python programming practices
+* Demonstrate Git and GitHub version-control workflows
 
-\* Search products by name, brand, or category
+---
 
-\* Display inventory statistics
+## Key Features
 
-\* Identify low-stock products
+### Product Management
 
-\* Calculate total inventory value
+* View all products
+* View an individual product by ID
+* Add a new product
+* Update an existing product
+* Delete a product
+* Search by product name
+* Search by category
+* Search by brand
 
-\* Generate AI-powered product descriptions using Groq
+### Inventory Dashboard
 
-\* Use either a terminal interface or a Gradio web interface
+* Display total number of products
+* Display total available stock
+* Calculate total inventory value
+* Identify low-stock products
+* Show product records in tabular format
 
-\* Protect API credentials using environment variables
+### Groq AI Integration
 
+* Select a product
+* Prepare a prompt using product information
+* Send the prompt to the Groq API
+* Generate a professional product description
+* Display the generated description in the interface
 
+### User Interfaces
 
-\## Technologies Used
+* Command-line interface
+* Gradio browser interface
+* Dashboard cards
+* Product-management forms
+* Search interface
+* AI description generator
 
+---
 
+## Technologies Used
 
-\* Python
+| Technology    | Purpose                               |
+| ------------- | ------------------------------------- |
+| Python        | Core application development          |
+| Gradio        | Browser-based graphical interface     |
+| Groq API      | AI product-description generation     |
+| Pandas        | Product table and data representation |
+| python-dotenv | Environment-variable loading          |
+| Git           | Version control                       |
+| GitHub        | Source-code hosting                   |
 
-\* Gradio
+---
 
-\* Groq API
-
-\* Pandas
-
-\* python-dotenv
-
-\* Python dictionaries and lists
-
-\* Git and GitHub
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
 product-management/
-
+│
+├── docs/
+│   ├── system-architecture.png
+│   ├── dfd-level-0.png
+│   └── dfd-level-1.png
+│
 ├── app.py
-
 ├── gui.py
-
 ├── ai.py
-
-├── product\_data.py
-
+├── product_data.py
 ├── requirements.txt
-
+├── .env
 ├── .env.example
-
 ├── .gitignore
-
 └── README.md
-
 ```
 
+### File Descriptions
 
+| File               | Description                                                |
+| ------------------ | ---------------------------------------------------------- |
+| `app.py`           | Contains the command-line product management system        |
+| `gui.py`           | Contains the Gradio web interface                          |
+| `ai.py`            | Handles communication with the Groq API                    |
+| `product_data.py`  | Contains the initial product records                       |
+| `requirements.txt` | Lists required Python packages                             |
+| `.env`             | Stores the private Groq API key locally                    |
+| `.env.example`     | Shows the required environment variable format             |
+| `.gitignore`       | Prevents private and unnecessary files from being uploaded |
+| `docs/`            | Stores system architecture and DFD images                  |
+| `README.md`        | Contains complete project documentation                    |
 
-\### File Descriptions
+> The `.env` file is excluded from GitHub and must never be uploaded.
 
+---
 
+# System Architecture
 
-| File               | Purpose                                                   |
+The system architecture shows how the user interfaces, product-management functions, data module, AI module, and Groq API communicate.
 
-| ------------------ | --------------------------------------------------------- |
+<p align="center">
+  <img src="docs/system-architecture.png" alt="Product Management System Architecture" width="900">
+</p>
 
-| `app.py`           | Runs the command-line product management application      |
+### Architecture Components
 
-| `gui.py`           | Runs the browser-based Gradio interface                   |
+#### 1. User
 
-| `ai.py`            | Connects the application to the Groq API                  |
+The user interacts with the application through either:
 
-| `product\_data.py`  | Stores the initial electronics product dictionaries       |
+* The command-line interface
+* The Gradio web interface
 
-| `requirements.txt` | Contains the required Python packages                     |
+#### 2. Command-Line Interface
 
-| `.env.example`     | Shows the required environment-variable format            |
+The command-line interface is implemented in `app.py`.
 
-| `.gitignore`       | Prevents secret and unnecessary files from being uploaded |
+It provides menu-based access to:
 
-| `README.md`        | Provides project documentation and setup instructions     |
+* View products
+* Add products
+* Update products
+* Delete products
+* Search products
+* Generate AI descriptions
 
+#### 3. Gradio Web Interface
 
+The browser-based interface is implemented in `gui.py`.
 
-\## CRUD Operations
+It provides graphical components such as:
 
+* Buttons
+* Text fields
+* Number fields
+* Tables
+* Dropdown menus
+* Dashboard cards
+* Result messages
 
+#### 4. Product Management Logic
 
-CRUD represents the four primary data-management operations:
+The product-management functions process user requests and perform CRUD operations.
 
+#### 5. Product Data Store
 
+The current data store is a Python list of dictionaries located in `product_data.py`.
 
-| Operation | Meaning              | Application Feature        |
+#### 6. AI Module
 
-| --------- | -------------------- | -------------------------- |
+The `ai.py` module:
 
-| Create    | Add new data         | Add a new product          |
+* Loads the Groq API key
+* Creates the Groq client
+* Prepares the AI prompt
+* Sends the prompt to Groq
+* Returns the generated description
 
-| Read      | Retrieve data        | View or search products    |
+#### 7. Groq API
 
-| Update    | Modify existing data | Update product information |
+The Groq API processes the product prompt and returns an AI-generated product description.
 
-| Delete    | Remove data          | Delete a product           |
+---
 
+# Data Flow Diagram
 
+A Data Flow Diagram shows how information moves between the user, application processes, data storage, and external services.
 
-\## Product Data Structure
+---
 
+## DFD Level 0
 
+The Level 0 DFD represents the complete Product Management System as one central process.
 
-Each product is represented as a Python dictionary:
+<p align="center">
+  <img src="docs/dfd-level-0.png" alt="Product Management System DFD Level 0" width="900">
+</p>
 
+### External Entities
 
+#### User
+
+The user sends:
+
+* Product information
+* Product ID
+* Search criteria
+* CRUD requests
+* AI-description requests
+
+#### Groq AI API
+
+The Groq API receives product details and returns an AI-generated description.
+
+### Main Process
+
+The main process is:
+
+```text
+0.0 Product Management System
+```
+
+It accepts requests from the user, accesses product information, communicates with the Groq API, and returns results.
+
+### Data Store
+
+The data store contains:
+
+```text
+D1 Product Records
+```
+
+### Main Data Flows
+
+| Source                    | Destination               | Data Flow                                                   |
+| ------------------------- | ------------------------- | ----------------------------------------------------------- |
+| User                      | Product Management System | Product details and operation request                       |
+| Product Management System | User                      | Product data, status message, statistics, or AI description |
+| Product Management System | Product Records           | Create, read, update, or delete request                     |
+| Product Records           | Product Management System | Stored product information                                  |
+| Product Management System | Groq API                  | Product prompt                                              |
+| Groq API                  | Product Management System | Generated product description                               |
+
+---
+
+## DFD Level 1
+
+The Level 1 DFD divides the Product Management System into its major internal processes.
+
+<p align="center">
+  <img src="docs/dfd-level-1.png" alt="Product Management System DFD Level 1" width="1000">
+</p>
+
+### Level 1 Processes
+
+#### 1.0 View Products
+
+This process retrieves all product records or an individual product by ID.
+
+**Input:**
+
+* View request
+* Product ID
+
+**Output:**
+
+* Product list
+* Individual product details
+* Product-not-found message
+
+---
+
+#### 2.0 Add Product
+
+This process validates the entered product information and adds a new product record.
+
+**Input:**
+
+* Product name
+* Category
+* Brand
+* Price
+* Stock quantity
+
+**Output:**
+
+* New product record
+* Product-added confirmation
+* Validation error
+
+---
+
+#### 3.0 Update Product
+
+This process retrieves an existing product and modifies its details.
+
+**Input:**
+
+* Product ID
+* Updated product information
+
+**Output:**
+
+* Updated product record
+* Update confirmation
+* Product-not-found message
+
+---
+
+#### 4.0 Delete Product
+
+This process removes an existing product from the product list.
+
+**Input:**
+
+* Product ID
+
+**Output:**
+
+* Deletion confirmation
+* Product-not-found message
+
+---
+
+#### 5.0 Search Products
+
+This process searches product records using entered search criteria.
+
+**Input:**
+
+* Product name
+* Category
+* Brand
+* Search text
+
+**Output:**
+
+* Matching product records
+* No-results message
+
+---
+
+#### 6.0 Calculate Inventory Statistics
+
+This process calculates inventory-related information.
+
+**Input:**
+
+* Product records
+
+**Output:**
+
+* Total products
+* Total stock
+* Total inventory value
+* Low-stock product count
+
+The inventory value is calculated using:
+
+```text
+Inventory Value = Product Price × Product Stock
+```
+
+The total inventory value is:
+
+```text
+Total Inventory Value = Sum of all product inventory values
+```
+
+---
+
+#### 7.0 Generate AI Description
+
+This process sends product details to the Groq API.
+
+**Input:**
+
+* Product ID
+* Product name
+* Category
+* Brand
+* Price
+* Stock quantity
+
+**Output:**
+
+* AI-generated product description
+* API error message
+
+---
+
+## DFD Level 1 Data Flows
+
+| Process              | Input                         | Data Store or Service | Output                |
+| -------------------- | ----------------------------- | --------------------- | --------------------- |
+| View Products        | Product ID or view request    | Product Records       | Product details       |
+| Add Product          | New product information       | Product Records       | Add confirmation      |
+| Update Product       | Product ID and updated values | Product Records       | Updated product       |
+| Delete Product       | Product ID                    | Product Records       | Delete confirmation   |
+| Search Products      | Search criteria               | Product Records       | Matching products     |
+| Inventory Statistics | Product records               | Product Records       | Calculated statistics |
+| AI Description       | Product information           | Groq API              | Generated description |
+
+---
+
+# Application Workflow
+
+```text
+Start Application
+       |
+       v
+Choose Interface
+       |
+       +----------------------+
+       |                      |
+       v                      v
+Command-Line Interface    Gradio Interface
+       |                      |
+       +----------+-----------+
+                  |
+                  v
+          Select Operation
+                  |
+       +----------+-----------+-----------+-----------+
+       |          |           |           |           |
+       v          v           v           v           v
+      View       Add        Update      Delete      Search
+       |          |           |           |           |
+       +----------+-----------+-----------+-----------+
+                  |
+                  v
+           Access Product Data
+                  |
+                  v
+          Display Operation Result
+                  |
+                  v
+       Generate AI Description?
+             /           \
+           Yes            No
+            |              |
+            v              v
+       Call Groq API    Return to Menu
+            |
+            v
+    Display AI Description
+            |
+            v
+       Return to Menu
+```
+
+---
+
+# Product Data Structure
+
+Each product is represented as a Python dictionary.
 
 ```python
-
 {
-
-&#x20;   "id": 1,
-
-&#x20;   "name": "Nova X1 Smartphone",
-
-&#x20;   "category": "Mobile",
-
-&#x20;   "brand": "NovaTech",
-
-&#x20;   "price": 24999,
-
-&#x20;   "stock": 20
-
+    "id": 1,
+    "name": "Nova X1 Smartphone",
+    "category": "Mobile",
+    "brand": "NovaTech",
+    "price": 24999,
+    "stock": 20
 }
-
 ```
-
-
 
 All product dictionaries are stored inside a Python list.
 
-
-
-\## Installation
-
-
-
-\### 1. Clone the repository
-
-
-
-```bash
-
-git clone https://github.com/Mousam098/Product\_Manegment\_System-.git
-
-cd Product\_Manegment\_System-
-
+```python
+products = [
+    {
+        "id": 1,
+        "name": "Nova X1 Smartphone",
+        "category": "Mobile",
+        "brand": "NovaTech",
+        "price": 24999,
+        "stock": 20
+    }
+]
 ```
 
+---
 
+# CRUD Operations
 
-\### 2. Create a virtual environment
+CRUD represents the four primary data-management operations.
 
+| Operation | Meaning                   | Application Function     |
+| --------- | ------------------------- | ------------------------ |
+| Create    | Add a new record          | Add Product              |
+| Read      | Retrieve existing records | View and Search Products |
+| Update    | Modify an existing record | Update Product           |
+| Delete    | Remove an existing record | Delete Product           |
 
+---
 
-On Windows:
+# Installation
 
-
+## 1. Clone the Repository
 
 ```bash
+git clone https://github.com/Mousam098/Product_Manegment_System-.git
+```
 
+Move into the project directory:
+
+```bash
+cd Product_Manegment_System-
+```
+
+---
+
+## 2. Create a Virtual Environment
+
+```bash
 python -m venv venv
-
 ```
 
+---
 
+## 3. Activate the Virtual Environment
 
-\### 3. Activate the virtual environment
+### Windows Command Prompt
 
-
-
-Using Command Prompt:
-
-
-
-```bash
-
-venv\\Scripts\\activate
-
+```cmd
+venv\Scripts\activate
 ```
 
-
-
-Using PowerShell:
-
-
+### Windows PowerShell
 
 ```powershell
-
-.\\venv\\Scripts\\Activate.ps1
-
+.\venv\Scripts\Activate.ps1
 ```
 
-
-
-\### 4. Install the required packages
-
-
+### Linux or macOS
 
 ```bash
-
-python -m pip install -r requirements.txt
-
+source venv/bin/activate
 ```
 
+---
 
+## 4. Install Required Packages
 
-\## Groq API Configuration
+```bash
+python -m pip install -r requirements.txt
+```
 
+---
 
+# Environment Configuration
 
-The application requires a Groq API key for AI-generated product descriptions.
+The application requires a Groq API key for AI-description generation.
 
+## 1. Create a `.env` File
 
+Create a file named:
 
-Create a file named `.env` in the project root:
+```text
+.env
+```
 
-
+Add:
 
 ```env
-
-GROQ\_API\_KEY=your\_actual\_groq\_api\_key
-
+GROQ_API_KEY=your_actual_groq_api_key
 ```
 
+Replace `your_actual_groq_api_key` with your real Groq API key.
 
+## 2. Environment Example
 
-Do not upload the `.env` file or expose the API key publicly.
+The repository includes `.env.example`:
 
+```env
+GROQ_API_KEY=your_groq_api_key_here
+```
 
+Never place the real API key in `.env.example`.
 
-The repository contains `.env.example` only to demonstrate the required variable name.
+---
 
+# Running the Application
 
-
-\## Running the Command-Line Application
-
-
-
-Run:
-
-
+## Run the Command-Line Interface
 
 ```bash
-
 python app.py
-
 ```
 
-
-
-The terminal menu provides options to:
-
-
+The command-line menu provides options to:
 
 ```text
-
-1\. View all products
-
-2\. View product by ID
-
-3\. Add product
-
-4\. Update product
-
-5\. Delete product
-
-6\. Search product by category
-
-7\. Generate AI product description
-
-0\. Exit
-
+1. View all products
+2. View product by ID
+3. Add product
+4. Update product
+5. Delete product
+6. Search products
+7. Generate AI description
+0. Exit
 ```
 
+---
 
-
-\## Running the Gradio Application
-
-
-
-Run:
-
-
+## Run the Gradio Interface
 
 ```bash
-
 python gui.py
-
 ```
 
-
-
-The application will start locally at:
-
-
+The local application will normally open at:
 
 ```text
-
 http://127.0.0.1:7860
-
 ```
 
+Open this URL in a browser when the application does not open automatically.
 
+---
 
-The browser interface includes:
+# Security
 
+The project follows these API-key protection practices:
 
+* The Groq API key is stored inside `.env`
+* `.env` is excluded through `.gitignore`
+* `.env.example` contains only a placeholder
+* The API key is loaded using `python-dotenv`
+* The API key is not hardcoded in the Python source code
+* The virtual environment is excluded from GitHub
 
-\* Inventory summary cards
+Example `.gitignore` entries:
 
-\* Product table
+```gitignore
+.env
+.env.*
+!.env.example
 
-\* Product search
+venv/
+.venv/
 
-\* Add-product form
-
-\* Update-product form
-
-\* Delete-product operation
-
-\* Groq AI description generator
-
-
-
-\## AI Description Generation
-
-
-
-The application sends product information to a Groq-hosted language model.
-
-
-
-Example input:
-
-
-
-```text
-
-Product: Nova X1 Smartphone
-
-Category: Mobile
-
-Brand: NovaTech
-
-Price: ₹24,999
-
-Stock: 20
-
+__pycache__/
+*.pyc
 ```
 
+If a real API key is accidentally uploaded to GitHub, it must be revoked immediately and replaced with a new key.
 
+---
 
-The model generates a concise professional description suitable for product listings or inventory presentations.
+# Current Limitations
 
+The current application stores products in a Python list.
 
+This means:
 
-\## Security
+* Added products exist only while the application is running
+* Updated records are reset after restarting the program
+* Deleted records return after restarting the program
+* Multiple users cannot share permanent product data
+* The application does not currently include authentication
 
+---
 
+# Future Improvements
 
-The project uses the following security practices:
+Future versions may include:
 
+* SQLite database integration
+* MySQL or PostgreSQL support
+* User authentication
+* Role-based authorization
+* Permanent inventory storage
+* Product image uploads
+* CSV and Excel report exports
+* Stock alerts
+* Sales management
+* Order management
+* Product analytics charts
+* REST API development
+* Docker support
+* Cloud deployment
+* Automated testing
 
+---
 
-\* Groq credentials are stored in `.env`
+# Author
 
-\* `.env` is excluded through `.gitignore`
+**Mousom Koley**
 
-\* `.env.example` contains only a placeholder
+GitHub: [Mousam098](https://github.com/Mousam098)
 
-\* The API key is loaded using `python-dotenv`
+---
 
-\* Secret credentials are not hardcoded in Python files
+# Disclaimer
 
-
-
-If an API key is accidentally uploaded publicly, it should be revoked immediately and replaced with a new key.
-
-
-
-\## Current Data Limitation
-
-
-
-The current project stores products in a Python list.
-
-
-
-Products added, updated, or deleted during execution remain available only while the application is running. Restarting the application restores the original product list from `product\_data.py`.
-
-
-
-Future versions can use:
-
-
-
-\* JSON files
-
-\* SQLite
-
-\* MySQL
-
-\* PostgreSQL
-
-\* Supabase
-
-
-
-\## Future Improvements
-
-
-
-\* Persistent database integration
-
-\* User authentication
-
-\* Product-image uploads
-
-\* Sales and stock analytics
-
-\* Downloadable CSV reports
-
-\* Low-stock notifications
-
-\* Product-category charts
-
-\* Cloud deployment
-
-\* REST API integration
-
-\* Improved role-based access control
-
-
-
-\## Author
-
-
-
-\*\*Mousom Koley\*\*
-
-
-
-\* GitHub: \[Mousam098](https://github.com/Mousam098)
-
-
-
-\## License
-
-
-
-This project is intended for educational and portfolio purposes.
-
-
-
+This project was developed for educational, learning, and portfolio purposes.
