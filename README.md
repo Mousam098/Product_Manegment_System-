@@ -158,7 +158,7 @@ product-management/
 The system architecture shows how the user interfaces, product-management functions, data module, AI module, and Groq API communicate.
 
 <p align="center">
-  <img src="docs/system-architecture.png" alt="Product Management System Architecture" width="900">
+ <img src="system-architecture.png" alt="Product Management System Architecture" width="900">
 </p>
 
 ### Architecture Components
@@ -232,7 +232,7 @@ A Data Flow Diagram shows how information moves between the user, application pr
 The Level 0 DFD represents the complete Product Management System as one central process.
 
 <p align="center">
-  <img src="docs/dfd-level-0.png" alt="Product Management System DFD Level 0" width="900">
+  <img src="dfd-level-0.png" alt="Product Management System DFD Level 0" width="900">
 </p>
 
 ### External Entities
@@ -287,7 +287,7 @@ D1 Product Records
 The Level 1 DFD divides the Product Management System into its major internal processes.
 
 <p align="center">
-  <img src="docs/dfd-level-1.png" alt="Product Management System DFD Level 1" width="1000">
+ <img src="dfd-level-1.png" alt="Product Management System DFD Level 1" width="1000">
 </p>
 
 ### Level 1 Processes
